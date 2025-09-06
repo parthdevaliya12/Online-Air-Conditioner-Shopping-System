@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>jQuery Link Handling Example</title>
+    <!-- Include jQuery from a CDN -->
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script>
+        $(document).ready(function() {
+            // Define the path you want to block
+            const blockedPath = "http://localhost:81/AC%20webs/spinner/index.php";
+
+            // Select all links on the page
+            $('a').click(function(event) {
+                // Get the href attribute of the clicked link
+                const linkHref = $(this).attr('href');
+
+                // Check if the href matches the blocked path
+                if (linkHref.includes(blockedPath)) {
+                    // Prevent the default link behavior
+                    event.preventDefault();
+                    
+                    // Redirect to a custom error page or show an error message
+                    alert('Access to this path is blocked.'); // Replace with redirection or custom message
+                } else {
+                    // Allow the default link behavior
+                    window.location.href = linkHref;
+                }
+            });
+        });
+    </script>
+</head>
+<body>
+    <h1>Welcome to the Page</h1>
+    <p>Click the links below:</p>
+    <a href="https://www.example.com">Example Site</a>
+    <a href="http://localhost:81/AC%20webs/spinner/index.php">Blocked Path</a>
+    <a href="https://www.anotherexample.com">Another Example</a>
+</body>
+</html>
